@@ -4,36 +4,73 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#0c1f4d">
 <title>Dia SOS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#142b63;--red:#d62839;--green:#0e9f6e;--amber:#c97708;--muted:#6b7690;--soft:#e9edf7}
-*{box-sizing:border-box}
-body{margin:0;font-family:"IBM Plex Sans Arabic",system-ui,Tahoma,sans-serif;background:#f5f7fb;color:#111a33;line-height:1.7}
-.wrap{max-width:560px;margin:0 auto;padding:14px 14px 40px}
-h1{margin:6px 4px 14px;font-size:24px;color:var(--navy);direction:ltr;text-align:right}h1 span{color:var(--red)}
-h2{font-size:18px;margin:18px 4px 10px;color:var(--navy)}
-.card{background:#fff;border-radius:22px;padding:16px 18px;margin-bottom:12px;box-shadow:0 8px 24px rgba(16,32,80,.08);white-space:pre-wrap;word-break:break-word}
-.card b.t{display:block;color:var(--navy);margin-bottom:4px}
-.hero{background:linear-gradient(225deg,#1b3a86,#0f2050);color:#fff;font-size:15px}
-.hero .n{font-size:28px;font-weight:700}
-.warn{background:#ffe5e7;border-right:6px solid var(--red)}
-.sugar{border-right:8px solid var(--c)}.sugar .num{font-size:54px;font-weight:700;color:var(--c);line-height:1.2}
-.s{color:var(--muted);font-size:13px;text-align:center}
-label{display:block;font-size:13px;color:var(--muted);margin-top:12px}
-label.c{font-size:15px;color:#111a33}
-input,select,textarea{width:100%;font:inherit;padding:11px 12px;border:2px solid transparent;border-radius:14px;background:var(--soft)}
-input:focus,select:focus,textarea:focus{border-color:var(--navy);outline:0}
-input[type=checkbox]{width:auto;margin-left:8px}
-button,.call{display:block;width:100%;text-align:center;border:0;border-radius:999px;padding:14px;margin:10px 0;background:var(--navy);color:#fff;font:inherit;font-weight:700;text-decoration:none}
-.call{background:var(--green)}#who{background:var(--red)}
+:root{--navy:#0c1f4d;--navy2:#1a3a86;--red:#e11d48;--green:#059669;--amber:#d97706;--ink:#0f1a36;--muted:#64709a;--line:#e3e8f3;--bg:#f2f5fb;--soft:#eaeff9}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Readex Pro","IBM Plex Sans Arabic",Tahoma,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+.top{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;display:flex;align-items:center;gap:12px;padding:12px 16px;box-shadow:0 6px 20px rgba(12,31,77,.25)}
+.top svg{width:44px;height:44px;flex:none}
+.brand{line-height:1.2}.brand b{display:block;font-size:21px;font-weight:700;direction:ltr;text-align:right;letter-spacing:.3px}.brand b i{font-style:normal;color:#ff5c7c}
+.brand small{font-size:12px;font-weight:300;opacity:.75}
+.live{margin-inline-start:auto;display:flex;align-items:center;gap:6px;font-size:12px;background:rgba(255,255,255,.12);padding:5px 12px;border-radius:999px}
+.live:before{content:"";width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 4px rgba(52,211,153,.25)}
+.wrap{max-width:600px;margin:0 auto;padding:16px 16px 48px}
+.hero{position:relative;background:linear-gradient(135deg,#1a3a86,#0c1f4d);color:#fff;border-radius:28px;padding:22px 20px;margin-bottom:14px;box-shadow:0 14px 34px rgba(12,31,77,.28)}
+.hero .name{font-size:29px;font-weight:700;line-height:1.3;padding-inline-end:80px;margin-bottom:12px;word-break:break-word}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{background:rgba(255,255,255,.14);border-radius:999px;padding:4px 13px;font-size:14px}
+.blood{position:absolute;top:20px;inset-inline-end:18px;width:66px;height:66px;border-radius:20px;background:var(--red);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(225,29,72,.45)}
+.blood b{font-size:23px;direction:ltr;line-height:1.1}.blood small{font-size:10px;opacity:.9}
+.alert{display:flex;gap:12px;align-items:flex-start;background:#fff1f3;border:1px solid #fecdd6;border-inline-start:6px solid var(--red);border-radius:20px;padding:14px 16px;margin-bottom:14px}
+.alert svg{width:26px;height:26px;flex:none;margin-top:2px}.alert b{display:block;color:var(--red);font-size:14px}.alert span{font-size:16px;font-weight:500;word-break:break-word}
+.gcard{background:#fff;border-radius:28px;padding:20px;margin-bottom:14px;box-shadow:0 10px 28px rgba(16,32,80,.09);border-top:6px solid var(--c)}
+.gtop{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap}
+.gnum{font-size:68px;font-weight:700;line-height:1;color:var(--c)}.gunit{color:var(--muted);font-size:14px;padding-bottom:8px}
+.pills{margin-inline-start:auto;display:flex;flex-direction:column;gap:6px;align-items:flex-end;padding-bottom:6px}
+.pill{font-size:13px;font-weight:600;padding:3px 12px;border-radius:999px;background:var(--soft);color:var(--navy)}.pill.st{background:var(--c);color:#fff}
+.gauge{direction:ltr;margin:20px 6px 4px;position:relative}
+.bar{display:flex;height:12px;border-radius:99px;overflow:hidden}.bar i{display:block}
+.mk{position:absolute;top:-4px;width:20px;height:20px;border-radius:50%;background:#fff;border:4px solid var(--navy);transform:translateX(-50%);box-shadow:0 3px 8px rgba(0,0,0,.25)}
+.sc{position:relative;height:22px;font-size:12px;color:var(--muted)}.sc span{position:absolute;top:6px;transform:translateX(-50%)}
+.when{font-size:13px;color:var(--muted);margin-top:4px}
+.call{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;border-radius:22px;padding:17px;margin:0 0 20px;background:linear-gradient(135deg,#10b981,#059669);color:#fff;font:inherit;font-size:19px;font-weight:700;text-decoration:none;box-shadow:0 12px 24px rgba(5,150,105,.35)}
+.call svg{width:24px;height:24px}
+h2{font-size:17px;font-weight:600;margin:22px 4px 10px;color:var(--navy);display:flex;align-items:center;gap:8px}h2:before{content:"";width:5px;height:18px;border-radius:3px;background:var(--red)}
+.list{background:#fff;border-radius:24px;box-shadow:0 8px 22px rgba(16,32,80,.07);overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid var(--line)}.row:last-child{border:0}
+.dot{width:12px;height:12px;border-radius:50%;flex:none;background:var(--c,var(--navy2))}
+.row .v{font-weight:700;font-size:18px;min-width:56px}.row .m{flex:1;color:var(--muted);font-size:14px}.row .t{font-size:12px;color:var(--muted);text-align:left}
+.empty{padding:16px;color:var(--muted);font-size:14px;text-align:center}
+.block{background:#fff;border-radius:22px;padding:15px 18px;margin-bottom:12px;box-shadow:0 8px 22px rgba(16,32,80,.07);word-break:break-word;white-space:pre-wrap}.block b{display:block;color:var(--navy);font-size:14px;margin-bottom:2px}
+.ph{direction:ltr;text-align:right;font-weight:600;font-size:18px}
 .hide{display:none}
-@media print{button,.call,#login,#form{display:none!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:#fff}.card{box-shadow:none;border:1px solid #ccc}}
+.card{background:#fff;border-radius:24px;padding:18px;margin-bottom:12px;box-shadow:0 8px 22px rgba(16,32,80,.07);word-break:break-word}
+.s{color:var(--muted);font-size:12.5px;text-align:center;margin:18px 8px 0}
+label{display:block;font-size:13px;color:var(--muted);margin:14px 2px 5px}label.c{font-size:15px;color:var(--ink);margin:10px 0}
+input,select,textarea{width:100%;font:inherit;padding:12px 14px;border:2px solid transparent;border-radius:14px;background:var(--soft);color:var(--ink)}
+input:focus,select:focus,textarea:focus{border-color:var(--navy2);outline:0;background:#fff}
+input[type=checkbox]{width:20px;height:20px;vertical-align:middle;margin-inline-end:10px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+button{display:block;width:100%;min-height:52px;border:0;border-radius:18px;padding:14px;margin:12px 0;background:var(--navy);color:#fff;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+button:focus-visible,.call:focus-visible{outline:3px solid var(--navy2);outline-offset:2px}
+#who{background:linear-gradient(135deg,#f43f5e,#be123c);box-shadow:0 10px 22px rgba(225,29,72,.3)}
+#save{background:linear-gradient(135deg,#1a3a86,#0c1f4d)}#print{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+@media print{.top,button,.call,#login,#form,.live{display:none!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:#fff}.hero,.gcard,.list,.block,.card{box-shadow:none;border:1px solid #ccc}}
 </style>
 </head>
 <body>
+<header class="top">
+  <svg viewBox="0 0 48 48" aria-label="Dia SOS"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4d6d"/><stop offset="1" stop-color="#be123c"/></linearGradient></defs><rect width="48" height="48" rx="14" fill="url(#lg)"/><path d="M24 8c0 0-12 13.5-12 21a12 12 0 0 0 24 0C36 21.5 24 8 24 8z" fill="#fff"/><path d="M16 30h5l2.5-6 3.5 11 2.5-5h3" fill="none" stroke="#be123c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="brand"><b>Dia <i>SOS</i></b><small>ملف الطوارئ الطبي لمريض السكري</small></div>
+  <div class="live">مباشر</div>
+</header>
 <div class="wrap">
-  <h1>Dia <span>SOS</span></h1>
   <div id="info"><div class="card">جاري التحميل...</div></div>
+  <p class="s" id="upd"></p>
 
   <div id="medic" class="hide">
     <button id="who">أنا مسعف</button>
@@ -52,11 +89,13 @@ button,.call{display:block;width:100%;text-align:center;border:0;border-radius:9
         <label class="c"><input type="checkbox" id="f">تدلّي الوجه</label>
         <label class="c"><input type="checkbox" id="a">ضعف الذراع</label>
         <label class="c"><input type="checkbox" id="sp">صعوبة الكلام</label>
-        <label>النبض</label><input id="hr">
-        <label>ضغط الدم</label><input id="bp">
-        <label>الأكسجين SpO2 %</label><input id="ox">
-        <label>التنفس بالدقيقة</label><input id="rr">
-        <label>الحرارة</label><input id="tp">
+        <div class="g2">
+          <div><label>النبض</label><input id="hr"></div>
+          <div><label>ضغط الدم</label><input id="bp"></div>
+          <div><label>الأكسجين SpO2 %</label><input id="ox"></div>
+          <div><label>التنفس بالدقيقة</label><input id="rr"></div>
+          <div><label>الحرارة</label><input id="tp"></div>
+        </div>
         <label>الأعراض والفحص</label><textarea id="sy" rows="2"></textarea>
         <label>العلاج المعطى (الدواء والكمية والوقت)</label><textarea id="tx" rows="3"></textarea>
         <label>الإجراءات</label><textarea id="pr" rows="2"></textarea>
@@ -76,22 +115,30 @@ var URL_ = 'https://gvukyiahypeylmkskqrj.supabase.co';
 var KEY = 'sb_publishable_w6DCptkGdwAJjzU4fbauFg_QHU-EeB8';
 var token = location.hash.replace('#', '').trim(), code = '';
 var ERR = {wrong_code:'الرمز غلط', locked:'محاولات كثيرة، انتظر 15 دقيقة', no_code:'رمز المسعف غير مضبوط بعد', invalid_qr:'رمز QR غير صالح', bad_glucose:'السكر لازم بين 10 و 700'};
+var NS = 'http://www.w3.org/2000/svg';
 function $(id) { return document.getElementById(id); }
 function show(id) { $(id).classList.remove('hide'); }
 function v(x) { return x === null || x === undefined || x === '' ? 'غير مسجل' : x; }
 function fmt(t) { return new Date(t).toLocaleString('ar-IQ-u-nu-latn'); }
-function add(box, text, cls) {
-  var e = document.createElement('div');
-  e.className = cls || 'card';
-  e.textContent = text;
-  box.appendChild(e);
+function el(tag, cls, text, parent) {
+  var e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined && text !== null) e.textContent = text;
+  if (parent) parent.appendChild(e);
   return e;
 }
-function section(box, title, text) {
-  var c = add(box, '', 'card'), h = document.createElement('b');
-  h.className = 't'; h.textContent = title; c.appendChild(h);
-  c.appendChild(document.createTextNode(text));
+function add(box, text, cls) { return el('div', cls || 'card', text, box); }
+function icon(d, fill) {
+  var s = document.createElementNS(NS, 'svg'); s.setAttribute('viewBox', '0 0 24 24');
+  var p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); p.setAttribute('fill', fill); s.appendChild(p); return s;
 }
+function listBox(box, title, rows, mk) {
+  el('h2', '', title, box);
+  var l = el('div', 'list', null, box);
+  if (!rows.length) el('div', 'empty', 'لا توجد', l);
+  rows.forEach(function (x) { mk(l, x); });
+}
+function gColor(g) { return g < 70 ? '#e11d48' : g > 180 ? '#d97706' : '#059669'; }
 async function rpc(name, body) {
   var r = await fetch(URL_ + '/rest/v1/rpc/' + name, {method:'POST', headers:{'Content-Type':'application/json', apikey:KEY}, body:JSON.stringify(body)});
   if (!r.ok) throw new Error(r.status);
@@ -103,30 +150,59 @@ async function load(first) {
     var d = /^[0-9a-f-]{36}$/i.test(token) ? await rpc('get_medic_view', {p_qr: token}) : null;
     box.textContent = '';
     if (!d) { add(box, 'الرمز غير صالح أو تم إلغاؤه.'); $('medic').classList.add('hide'); return; }
-    var hero = add(box, '', 'card hero');
-    add(hero, v(d.name), 'n');
-    add(hero, 'العمر: ' + v(d.age) + '  |  فصيلة الدم: ' + v(d.blood_type) + '\n' + v(d.diabetes_type), '');
-    add(box, 'الحساسية: ' + v(d.allergies), 'card warn');
+    var hero = el('div', 'hero', null, box);
+    el('div', 'name', v(d.name), hero);
+    var ch = el('div', 'chips', null, hero);
+    el('span', 'chip', 'العمر: ' + v(d.age), ch);
+    el('span', 'chip', v(d.diabetes_type), ch);
+    var bl = el('div', 'blood', null, hero);
+    el('b', '', v(d.blood_type), bl); el('small', '', 'فصيلة الدم', bl);
+    var al = el('div', 'alert', null, box);
+    al.appendChild(icon('M12 2 1 21h22L12 2zm1 15h-2v-2h2v2zm0-4h-2V9h2v4z', '#e11d48'));
+    var at = el('div', '', null, al);
+    el('b', '', 'الحساسية', at); el('span', '', v(d.allergies), at);
+
     var rd = d.readings || [], ds = d.doses || [], r = rd[0];
     if (r) {
-      var g = r.glucose_value, t = 'ملغ/دل (' + (g < 70 ? 'منخفض' : g > 180 ? 'مرتفع' : 'ضمن النطاق') + ')';
-      if (rd[1]) t += g > rd[1].glucose_value ? ' ↑ صاعد' : g < rd[1].glucose_value ? ' ↓ نازل' : ' ثابت';
-      var card = add(box, '', 'card sugar');
-      card.style.setProperty('--c', g < 70 ? '#d62839' : g > 180 ? '#c97708' : '#0e9f6e');
-      add(card, String(g), 'num');
-      add(card, t + '\n' + fmt(r.recorded_at), '');
+      var g = r.glucose_value, c = gColor(g);
+      var card = el('div', 'gcard', null, box);
+      card.style.setProperty('--c', c);
+      var top = el('div', 'gtop', null, card);
+      el('div', 'gnum', String(g), top); el('div', 'gunit', 'ملغ/دل', top);
+      var pills = el('div', 'pills', null, top);
+      el('span', 'pill st', g < 70 ? 'منخفض' : g > 180 ? 'مرتفع' : 'ضمن النطاق', pills);
+      if (rd[1]) el('span', 'pill', g > rd[1].glucose_value ? '↑ صاعد' : g < rd[1].glucose_value ? '↓ نازل' : 'ثابت', pills);
+      var ga = el('div', 'gauge', null, card), bar = el('div', 'bar', null, ga);
+      [['11.5%', '#fecdd6'], ['42.3%', '#a7f3d0'], ['46.2%', '#fde3b0']].forEach(function (s) { var i = el('i', '', null, bar); i.style.width = s[0]; i.style.background = s[1]; });
+      var mk = el('div', 'mk', null, ga);
+      mk.style.left = Math.max(0, Math.min(1, (g - 40) / 260)) * 100 + '%';
+      var sc = el('div', 'sc', null, ga);
+      [['11.5%', '70'], ['53.8%', '180']].forEach(function (s) { var t = el('span', '', s[1], sc); t.style.left = s[0]; });
+      el('div', 'when', fmt(r.recorded_at), card);
     }
-    section(box, 'آخر القراءات', (rd.map(function (x) { return x.glucose_value + ' • ' + v(x.meal_status) + ' • ' + fmt(x.recorded_at); }).join('\n') || 'لا توجد'));
-    section(box, 'جرعات الأنسولين', (ds.map(function (x) { return x.units + ' وحدة • ' + v(x.insulin_type) + ' • ' + fmt(x.recorded_at); }).join('\n') || 'لا توجد'));
-    add(box, 'الأدوية: ' + v(d.medications) + '\nالتاريخ المرضي: ' + v(d.medical_history));
-    add(box, 'طوارئ: ' + v(d.contact_name) + ' (' + v(d.contact_relation) + ')\n' + v(d.contact_phone));
     if (d.contact_phone) {
-      var a = document.createElement('a');
-      a.className = 'call';
-      a.textContent = 'اتصال';
+      var a = el('a', 'call', null, box);
+      a.appendChild(icon('M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z', '#fff'));
+      a.appendChild(document.createTextNode('اتصال بجهة الطوارئ: ' + v(d.contact_name)));
       a.href = 'tel:' + String(d.contact_phone).replace(/[^0-9+]/g, '');
-      box.appendChild(a);
     }
+    listBox(box, 'آخر القراءات', rd, function (l, x) {
+      var row = el('div', 'row', null, l); row.style.setProperty('--c', gColor(x.glucose_value));
+      el('span', 'dot', null, row); el('span', 'v', String(x.glucose_value), row);
+      el('span', 'm', v(x.meal_status), row); el('span', 't', fmt(x.recorded_at), row);
+    });
+    listBox(box, 'جرعات الأنسولين', ds, function (l, x) {
+      var row = el('div', 'row', null, l);
+      el('span', 'dot', null, row); el('span', 'v', x.units + ' وحدة', row);
+      el('span', 'm', v(x.insulin_type), row); el('span', 't', fmt(x.recorded_at), row);
+    });
+    el('h2', '', 'المعلومات الطبية', box);
+    var b1 = el('div', 'block', null, box); el('b', '', 'الأدوية', b1); b1.appendChild(document.createTextNode(String(v(d.medications))));
+    var b2 = el('div', 'block', null, box); el('b', '', 'التاريخ المرضي', b2); b2.appendChild(document.createTextNode(String(v(d.medical_history))));
+    var b3 = el('div', 'block', null, box); el('b', '', 'جهة الطوارئ', b3);
+    b3.appendChild(document.createTextNode(v(d.contact_name) + ' (' + v(d.contact_relation) + ')'));
+    el('div', 'ph', String(v(d.contact_phone)), b3);
+    $('upd').textContent = 'آخر تحديث للصفحة: ' + new Date().toLocaleTimeString('ar-IQ-u-nu-latn');
     show('medic');
   } catch (e) {
     if (first) box.textContent = 'تعذر الاتصال، تأكد من الإنترنت.';
@@ -140,7 +216,8 @@ async function openList() {
   res.events.forEach(function (x) {
     if (x.event_type !== 'medic_assessment') { add(box, 'نداء SOS • ' + fmt(x.recorded_at)); return; }
     var fast = [x.fast_face_droop && 'الوجه', x.fast_arm_weakness && 'الذراع', x.fast_speech_difficulty && 'الكلام'].filter(Boolean).join('، ');
-    add(box, v(x.phase) + ' • ' + fmt(x.recorded_at) + '\nالسكر: ' + v(x.glucose_value) + ' | الوعي: ' + v(x.avpu_level) + '\nFAST: ' + (fast || 'لا توجد علامات') + (x.treatment_notes ? '\n' + x.treatment_notes : ''));
+    var c = add(box, v(x.phase) + ' • ' + fmt(x.recorded_at) + '\nالسكر: ' + v(x.glucose_value) + ' | الوعي: ' + v(x.avpu_level) + '\nFAST: ' + (fast || 'لا توجد علامات') + (x.treatment_notes ? '\n' + x.treatment_notes : ''));
+    c.style.whiteSpace = 'pre-wrap';
   });
   if (!res.events.length) add(box, 'لا توجد تقييمات');
   return true;
