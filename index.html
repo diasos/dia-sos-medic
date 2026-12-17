@@ -4,213 +4,160 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Dia SOS - المسعف</title>
+<title>Dia SOS</title>
 <style>
-:root{--bg:#f5f7fb;--card:#fff;--text:#111a33;--muted:#6b7690;--primary:#142b63;--green:#0e9f6e;--red:#d62839;--amber:#e08a12;--soft:#e9edf7}
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+body{margin:0;font-family:system-ui,Tahoma,sans-serif;background:#f5f7fb;color:#111a33;line-height:1.6}
 .wrap{max-width:560px;margin:0 auto;padding:14px 14px 40px}
-.top{display:flex;justify-content:space-between;align-items:center;padding:8px 2px 14px}
-.logo{font-weight:800;font-size:20px;color:var(--primary)}
-.logo span{color:var(--red)}
-.card{background:var(--card);border-radius:20px;padding:16px;margin-bottom:12px;box-shadow:0 4px 18px rgba(16,32,80,.08)}
-.name{font-size:24px;font-weight:800;margin:0 0 6px}
-.row{display:flex;gap:8px;flex-wrap:wrap}
-.chip{background:var(--soft);border-radius:14px;padding:8px 12px;font-size:14px}
-.chip b{display:block;font-size:12px;color:var(--muted);font-weight:600}
-.warn{background:#ffe5e7;border:1px solid rgba(214,40,57,.3)}
-.lbl{color:var(--muted);font-size:13px;margin:0}
-.val{margin:0 0 10px;font-weight:600;white-space:pre-wrap;word-break:break-word}
-h2{font-size:18px;margin:18px 4px 10px}
-.item{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #e6eaf3}
-.item:last-child{border-bottom:0}
+.card{background:#fff;border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:0 4px 16px rgba(16,32,80,.08);white-space:pre-wrap;word-break:break-word}
+.warn{background:#ffe5e7}
+h1{font-size:22px;margin:4px 0}h2{font-size:17px;margin:16px 4px 8px}
+.s{color:#6b7690;font-size:13px}
 .big{font-size:22px;font-weight:800}
-.ok{color:var(--green)}.hi{color:var(--amber)}.lo{color:var(--red)}
-.small{color:var(--muted);font-size:12px}
-.call{display:block;text-align:center;background:var(--primary);color:#fff;text-decoration:none;border-radius:999px;padding:14px;font-weight:700;margin-top:10px}
-.msg{text-align:center;padding:40px 10px;color:var(--muted)}
-.foot{color:var(--muted);font-size:12px;text-align:center;margin-top:20px}
+label{display:block;font-size:13px;color:#6b7690;margin-top:10px}
+label.c{font-size:15px;color:#111a33}
+input,select,textarea{width:100%;font:inherit;padding:10px;border:0;border-radius:12px;background:#e9edf7}
+input[type=checkbox]{width:auto;margin-left:8px}
+button,.call{display:block;width:100%;text-align:center;border:0;border-radius:999px;padding:13px;margin-top:10px;background:#142b63;color:#fff;font:inherit;font-weight:700;text-decoration:none}
+.hide{display:none}
+@media print{button,.call,#login,#form{display:none!important}body{background:#fff}.card{box-shadow:none;border:1px solid #ccc}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><div class="logo">Dia <span>SOS</span></div><div class="small" id="upd"></div></div>
-  <div id="app"><div class="msg">جاري التحميل...</div></div>
-  <div class="foot">هذا النظام يوثّق المعلومات فقط، ولا يشخّص ولا يوصي بعلاج طبي.</div>
+  <h1>Dia SOS</h1>
+  <div id="info"><div class="card">جاري التحميل...</div></div>
+
+  <div id="medic" class="hide">
+    <button id="who">أنا مسعف</button>
+    <div id="login" class="card hide">
+      <label>رمز المسعف</label>
+      <input id="code" type="password" autocomplete="off">
+      <button id="enter">دخول</button>
+    </div>
+    <div id="panel" class="hide">
+      <div id="form" class="card">
+        <b>تقييم وعلاج إسعافي</b>
+        <label>اسم المسعف</label><input id="by">
+        <label>المرحلة</label><select id="phase"><option>قبل العلاج</option><option>أثناء العلاج</option><option>بعد العلاج</option></select>
+        <label>السكر (ملغ/دل)</label><input id="glu" type="number" inputmode="numeric">
+        <label>الوعي AVPU</label><select id="avpu"><option value="A">A - واعٍ</option><option value="V">V - يستجيب للصوت</option><option value="P">P - يستجيب للألم</option><option value="U">U - لا يستجيب</option></select>
+        <label class="c"><input type="checkbox" id="f">تدلّي الوجه</label>
+        <label class="c"><input type="checkbox" id="a">ضعف الذراع</label>
+        <label class="c"><input type="checkbox" id="sp">صعوبة الكلام</label>
+        <label>النبض</label><input id="hr">
+        <label>ضغط الدم</label><input id="bp">
+        <label>الأكسجين SpO2 %</label><input id="ox">
+        <label>التنفس بالدقيقة</label><input id="rr">
+        <label>الحرارة</label><input id="tp">
+        <label>الأعراض والفحص</label><textarea id="sy" rows="2"></textarea>
+        <label>العلاج المعطى (الدواء والكمية والوقت)</label><textarea id="tx" rows="3"></textarea>
+        <label>الإجراءات</label><textarea id="pr" rows="2"></textarea>
+        <label>النقل</label><select id="tr"><option>لم يتقرر</option><option>نُقل إلى المستشفى</option><option>لم يُنقل</option><option>رفض النقل</option></select>
+        <label>إلى أين / استلمه</label><input id="to">
+        <button id="save">حفظ التقييم</button>
+      </div>
+      <h2>التقييمات السابقة</h2>
+      <div id="list"></div>
+      <button id="print">تقرير كامل (طباعة / PDF)</button>
+    </div>
+  </div>
+  <p class="s">هذا النظام يوثّق المعلومات فقط، ولا يشخّص ولا يوصي بعلاج.</p>
 </div>
 <script>
-var SUPABASE_URL = 'https://gvukyiahypeylmkskqrj.supabase.co';
-var SUPABASE_KEY = 'sb_publishable_w6DCptkGdwAJjzU4fbauFg_QHU-EeB8';
-
-var token = (location.hash || '').replace('#', '').trim();
-var app = document.getElementById('app');
-var updEl = document.getElementById('upd');
-
-function el(tag, cls, text) {
-  var e = document.createElement(tag);
-  if (cls) e.className = cls;
-  if (text !== undefined && text !== null) e.textContent = text;
+var URL_ = 'https://gvukyiahypeylmkskqrj.supabase.co';
+var KEY = 'sb_publishable_w6DCptkGdwAJjzU4fbauFg_QHU-EeB8';
+var token = location.hash.replace('#', '').trim(), code = '';
+var ERR = {wrong_code:'الرمز غلط', locked:'محاولات كثيرة، انتظر 15 دقيقة', no_code:'رمز المسعف غير مضبوط بعد', invalid_qr:'رمز QR غير صالح', bad_glucose:'السكر لازم بين 10 و 700'};
+function $(id) { return document.getElementById(id); }
+function show(id) { $(id).classList.remove('hide'); }
+function v(x) { return x === null || x === undefined || x === '' ? 'غير مسجل' : x; }
+function fmt(t) { return new Date(t).toLocaleString('ar-IQ-u-nu-latn'); }
+function add(box, text, cls) {
+  var e = document.createElement('div');
+  e.className = cls || 'card';
+  e.textContent = text;
+  box.appendChild(e);
   return e;
 }
-function p2(n) { return String(n).padStart(2, '0'); }
-function fmt(iso) {
-  var d = new Date(iso);
-  if (isNaN(d)) return '';
-  return d.getFullYear() + '/' + p2(d.getMonth() + 1) + '/' + p2(d.getDate()) + ' ' + p2(d.getHours()) + ':' + p2(d.getMinutes());
+async function rpc(name, body) {
+  var r = await fetch(URL_ + '/rest/v1/rpc/' + name, {method:'POST', headers:{'Content-Type':'application/json', apikey:KEY}, body:JSON.stringify(body)});
+  if (!r.ok) throw new Error(r.status);
+  return r.json();
 }
-function ago(iso) {
-  var m = Math.floor((Date.now() - new Date(iso).getTime()) / 60000);
-  if (isNaN(m)) return '';
-  if (m < 1) return 'الآن';
-  if (m < 60) return 'قبل ' + m + ' دقيقة';
-  var h = Math.floor(m / 60);
-  if (h < 24) return 'قبل ' + h + ' ساعة';
-  return 'قبل ' + Math.floor(h / 24) + ' يوم';
-}
-function rangeOf(v) {
-  if (v < 70) return ['منخفض', 'lo'];
-  if (v > 180) return ['مرتفع', 'hi'];
-  return ['ضمن النطاق', 'ok'];
-}
-function orDash(s) {
-  return (s === null || s === undefined || String(s).trim() === '') ? 'غير مسجل' : String(s).trim();
-}
-function showMsg(t) {
-  app.textContent = '';
-  app.appendChild(el('div', 'msg', t));
-}
-function field(card, label, value) {
-  card.appendChild(el('p', 'lbl', label));
-  card.appendChild(el('p', 'val', orDash(value)));
-}
-
-function render(d) {
-  app.textContent = '';
-
-  var c1 = el('div', 'card');
-  c1.appendChild(el('h1', 'name', orDash(d.name)));
-  var chips = el('div', 'row');
-  [['العمر', d.age ? d.age + ' سنة' : '—'], ['فصيلة الدم', d.blood_type || '—'], ['نوع السكري', d.diabetes_type || '—']].forEach(function (x) {
-    var c = el('div', 'chip');
-    c.appendChild(el('b', null, x[0]));
-    c.appendChild(document.createTextNode(x[1]));
-    chips.appendChild(c);
-  });
-  c1.appendChild(chips);
-  app.appendChild(c1);
-
-  var c2 = el('div', 'card warn');
-  field(c2, 'الحساسية', d.allergies);
-  app.appendChild(c2);
-
-  var r = (d.readings || [])[0];
-  var c3 = el('div', 'card');
-  c3.appendChild(el('p', 'lbl', 'آخر قراءة سكر'));
-  if (r) {
-    var rg = rangeOf(r.glucose_value);
-    c3.appendChild(el('div', 'big ' + rg[1], r.glucose_value + ' ملغ/دل  (' + rg[0] + ')'));
-    c3.appendChild(el('div', 'small', orDash(r.meal_status) + ' • ' + ago(r.recorded_at) + ' • ' + fmt(r.recorded_at)));
-  } else {
-    c3.appendChild(el('div', 'val', 'لا توجد قراءات'));
-  }
-  app.appendChild(c3);
-
-  var dz = (d.doses || [])[0];
-  var c4 = el('div', 'card');
-  c4.appendChild(el('p', 'lbl', 'آخر جرعة أنسولين'));
-  if (dz) {
-    c4.appendChild(el('div', 'big', dz.units + ' وحدة'));
-    c4.appendChild(el('div', 'small', orDash(dz.insulin_type) + ' • ' + ago(dz.recorded_at) + ' • ' + fmt(dz.recorded_at)));
-  } else {
-    c4.appendChild(el('div', 'val', 'لا توجد جرعات'));
-  }
-  app.appendChild(c4);
-
-  var c5 = el('div', 'card');
-  field(c5, 'الأدوية الحالية', d.medications);
-  field(c5, 'التاريخ المرضي', d.medical_history);
-  app.appendChild(c5);
-
-  var c6 = el('div', 'card');
-  c6.appendChild(el('p', 'lbl', 'جهة الاتصال للطوارئ'));
-  c6.appendChild(el('p', 'val', orDash(d.contact_name) + (d.contact_relation ? ' (' + d.contact_relation + ')' : '')));
-  if (d.contact_phone) {
-    c6.appendChild(el('p', 'val', d.contact_phone));
-    var a = el('a', 'call', 'اتصال');
-    a.href = 'tel:' + String(d.contact_phone).replace(/[^0-9+]/g, '');
-    c6.appendChild(a);
-  }
-  app.appendChild(c6);
-
-  if ((d.readings || []).length > 1) {
-    app.appendChild(el('h2', null, 'آخر القراءات'));
-    var c7 = el('div', 'card');
-    d.readings.forEach(function (x) {
-      var rg2 = rangeOf(x.glucose_value);
-      var it = el('div', 'item');
-      it.appendChild(el('b', rg2[1], x.glucose_value + ' ملغ/دل'));
-      it.appendChild(el('span', 'small', orDash(x.meal_status) + ' • ' + fmt(x.recorded_at)));
-      c7.appendChild(it);
-    });
-    app.appendChild(c7);
-  }
-
-  if ((d.doses || []).length > 1) {
-    app.appendChild(el('h2', null, 'آخر الجرعات'));
-    var c8 = el('div', 'card');
-    d.doses.forEach(function (x) {
-      var it = el('div', 'item');
-      it.appendChild(el('b', null, x.units + ' وحدة'));
-      it.appendChild(el('span', 'small', orDash(x.insulin_type) + ' • ' + fmt(x.recorded_at)));
-      c8.appendChild(it);
-    });
-    app.appendChild(c8);
-  }
-
-  var evs = (d.events || []).filter(function (x) { return x.event_type === 'medic_assessment'; });
-  if (evs.length) {
-    app.appendChild(el('h2', null, 'تقييمات المسعفين'));
-    evs.forEach(function (x) {
-      var c = el('div', 'card');
-      var fast = [];
-      if (x.fast_face_droop) fast.push('تدلّي الوجه');
-      if (x.fast_arm_weakness) fast.push('ضعف الذراع');
-      if (x.fast_speech_difficulty) fast.push('صعوبة الكلام');
-      c.appendChild(el('b', null, orDash(x.phase) + ' • ' + fmt(x.recorded_at)));
-      c.appendChild(el('div', 'small', 'السكر: ' + (x.glucose_value ? x.glucose_value + ' ملغ/دل' : 'غير مسجل') + ' | الوعي: ' + orDash(x.avpu_level)));
-      c.appendChild(el('div', 'small', 'FAST: ' + (fast.length ? fast.join('، ') : 'لا توجد علامات')));
-      if (x.treatment_notes) c.appendChild(el('div', 'val', x.treatment_notes));
-      app.appendChild(c);
-    });
-  }
-
-  updEl.textContent = 'آخر تحديث للملف: ' + ago(d.updated_at);
-}
-
 async function load(first) {
-  if (!/^[0-9a-fA-F-]{36}$/.test(token)) {
-    showMsg('رابط غير صالح. امسح رمز QR الموجود على جهاز المريض.');
-    return;
-  }
+  var box = $('info');
   try {
-    var headers = { 'Content-Type': 'application/json', 'apikey': SUPABASE_KEY };
-    if (SUPABASE_KEY.indexOf('eyJ') === 0) headers['Authorization'] = 'Bearer ' + SUPABASE_KEY;
-    var res = await fetch(SUPABASE_URL + '/rest/v1/rpc/get_medic_view', {
-      method: 'POST',
-      headers: headers,
-      body: JSON.stringify({ p_qr: token })
-    });
-    if (!res.ok) { if (first) showMsg('تعذر جلب المعلومات (' + res.status + ')'); return; }
-    var data = await res.json();
-    if (!data) { showMsg('الرمز غير صالح أو تم إلغاؤه من قبل المريض.'); return; }
-    render(data);
+    var d = /^[0-9a-f-]{36}$/i.test(token) ? await rpc('get_medic_view', {p_qr: token}) : null;
+    box.textContent = '';
+    if (!d) { add(box, 'الرمز غير صالح أو تم إلغاؤه.'); $('medic').classList.add('hide'); return; }
+    add(box, v(d.name) + '\nالعمر: ' + v(d.age) + ' | الدم: ' + v(d.blood_type) + '\nالسكري: ' + v(d.diabetes_type), 'card big');
+    add(box, 'الحساسية: ' + v(d.allergies), 'card warn');
+    var rd = d.readings || [], ds = d.doses || [], r = rd[0];
+    if (r) {
+      var g = r.glucose_value, t = 'آخر سكر: ' + g + ' ملغ/دل (' + (g < 70 ? 'منخفض' : g > 180 ? 'مرتفع' : 'ضمن النطاق') + ')';
+      if (rd[1]) t += g > rd[1].glucose_value ? ' ↑ صاعد' : g < rd[1].glucose_value ? ' ↓ نازل' : ' ثابت';
+      add(box, t + '\n' + fmt(r.recorded_at), 'card big');
+    }
+    add(box, 'القراءات:\n' + (rd.map(function (x) { return x.glucose_value + ' • ' + v(x.meal_status) + ' • ' + fmt(x.recorded_at); }).join('\n') || 'لا توجد'));
+    add(box, 'جرعات الأنسولين:\n' + (ds.map(function (x) { return x.units + ' وحدة • ' + v(x.insulin_type) + ' • ' + fmt(x.recorded_at); }).join('\n') || 'لا توجد'));
+    add(box, 'الأدوية: ' + v(d.medications) + '\nالتاريخ المرضي: ' + v(d.medical_history));
+    add(box, 'طوارئ: ' + v(d.contact_name) + ' (' + v(d.contact_relation) + ')\n' + v(d.contact_phone));
+    if (d.contact_phone) {
+      var a = document.createElement('a');
+      a.className = 'call';
+      a.textContent = 'اتصال';
+      a.href = 'tel:' + String(d.contact_phone).replace(/[^0-9+]/g, '');
+      box.appendChild(a);
+    }
+    show('medic');
   } catch (e) {
-    if (first) showMsg('لا يوجد اتصال بالإنترنت.');
+    if (first) box.textContent = 'تعذر الاتصال، تأكد من الإنترنت.';
   }
 }
-
+async function openList() {
+  var res = await rpc('medic_open', {p_qr: token, p_code: code});
+  if (res.error) { alert(ERR[res.error] || res.error); return false; }
+  var box = $('list');
+  box.textContent = '';
+  res.events.forEach(function (x) {
+    if (x.event_type !== 'medic_assessment') { add(box, 'نداء SOS • ' + fmt(x.recorded_at)); return; }
+    var fast = [x.fast_face_droop && 'الوجه', x.fast_arm_weakness && 'الذراع', x.fast_speech_difficulty && 'الكلام'].filter(Boolean).join('، ');
+    add(box, v(x.phase) + ' • ' + fmt(x.recorded_at) + '\nالسكر: ' + v(x.glucose_value) + ' | الوعي: ' + v(x.avpu_level) + '\nFAST: ' + (fast || 'لا توجد علامات') + (x.treatment_notes ? '\n' + x.treatment_notes : ''));
+  });
+  if (!res.events.length) add(box, 'لا توجد تقييمات');
+  return true;
+}
+$('who').onclick = function () { show('login'); this.classList.add('hide'); };
+$('enter').onclick = async function () {
+  code = $('code').value;
+  try {
+    if (await openList()) { $('login').classList.add('hide'); show('panel'); }
+  } catch (e) { alert('تعذر الاتصال'); }
+};
+$('save').onclick = async function () {
+  var btn = this;
+  var notes = [['المسعف','by'],['النبض','hr'],['الضغط','bp'],['SpO2','ox'],['التنفس','rr'],['الحرارة','tp'],['الأعراض','sy'],['العلاج','tx'],['الإجراءات','pr'],['النقل','tr'],['الوجهة','to']]
+    .filter(function (p) { return $(p[1]).value.trim(); })
+    .map(function (p) { return p[0] + ': ' + $(p[1]).value.trim(); }).join('\n');
+  if (notes.length > 2000) { alert('الملاحظات طويلة، اختصرها'); return; }
+  btn.disabled = true;
+  try {
+    var res = await rpc('medic_save', {p_qr: token, p_code: code, p_data: {phase: $('phase').value, glucose_value: $('glu').value, avpu_level: $('avpu').value,
+      fast_face_droop: $('f').checked, fast_arm_weakness: $('a').checked, fast_speech_difficulty: $('sp').checked, treatment_notes: notes}});
+    if (res.error) alert(ERR[res.error] || res.error);
+    else {
+      ['glu','hr','bp','ox','rr','tp','sy','tx','pr','to'].forEach(function (i) { $(i).value = ''; });
+      ['f','a','sp'].forEach(function (i) { $(i).checked = false; });
+      alert('انحفظ التقييم ✓');
+      await openList();
+    }
+  } catch (e) { alert('ما تأكد الحفظ. شوف الإنترنت والتقييمات السابقة قبل ما تعيد.'); }
+  btn.disabled = false;
+};
+$('print').onclick = function () { window.print(); };
 load(true);
-setInterval(function () { load(false); }, 30000);
+setInterval(load, 30000);
 </script>
 </body>
 </html>
